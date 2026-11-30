@@ -144,3 +144,21 @@ Trong Từ vựng và Giao tiếp, nghĩa tiếng Việt hiện sẵn. Chạm v�
 - **Luyện đọc mở rộng**: ngoài 44 đoạn L1.1–L3.24 (`src/reading.js`) còn 94 đoạn mới cho Bài 4–50, mỗi bài 2 đoạn 5 câu (`src/reading_more.js`). Các đoạn này bám từ vựng và ngữ pháp của đúng bài, chữ Hán chưa học tới bài đó được viết bằng kana, giữ dấu cách giữa các từ. Có thanh lọc theo nhóm bài phía trên. Nghĩa tiếng Việt do mình dịch, nên nhờ người biết tiếng Nhật rà lại. Thêm bài mới: thêm một dòng vào `RD_MORE`, rồi chạy `npm run audio`.
 - **Đọc liền** (nút ▶▶ cạnh “Lặp câu”, phím C): đọc một mạch đến hết đoạn, chỉ nghỉ khoảng 0,35 giây giữa các câu thay vì dừng 3–4 giây chờ bạn nói theo. Ở chế độ Hội thoại, lượt của vai bạn đóng vẫn có khoảng dừng để bạn nói.
 - **Xem cả đoạn** (nút “Từng câu / Cả đoạn” trên khung nội dung, có ở Đoạn văn và Luyện đọc): hiện toàn bộ đoạn thành một khối văn liền, câu đang đọc được tô sáng, bấm vào câu để nhảy tới; bản dịch hiện thành một đoạn bên dưới khi bật “Nghĩa”.
+
+
+## Chọn ngôn ngữ: Tiếng Nhật và Tiếng Hàn
+- Lần đầu vào web (hoặc khi bấm nút 🌐 ở thanh trên) sẽ hiện màn hình **"muốn học tiếng gì?"**. Lựa chọn lưu ở localStorage khóa `lang` (`ja` hoặc `ko`). Chọn tiếng Nhật thì mọi thứ hoạt động y như trước, tiến độ cũ (các khóa `sv`, `vv3`, `kp`, `fc`...) không bị đụng tới.
+- Phần tiếng Hàn nằm riêng trong `src/ko/`, dùng chung khung với tiếng Nhật (thanh trên, đèn lồng, độ sáng, nút Quay lại, con bướm):
+  - `src/lang.js`: đọc/ghi ngôn ngữ đang chọn.
+  - `src/ko/data.js`: dữ liệu tiếng Hàn (chữ cái, từ vựng, Hán-Hàn, ngữ pháp, giao tiếp, phụ lục, câu hỏi trợ từ).
+  - `src/ko/ko.js`: 10 mục (Làm quen, Từ vựng, Flashcard, Từ Hán-Hàn, Ghi nhớ, Ngữ pháp, Shadowing, Giao tiếp, Phụ lục, Kiểm tra).
+  - `src/lang.css`: kiểu cho màn hình chọn ngôn ngữ và các thành phần tiếng Hàn.
+- Phần sửa trong `src/main.js`: `home()` giờ kiểm tra ngôn ngữ (trang chủ tiếng Nhật cũ đổi tên thành `homeJa()`), thêm `langPick()` và `syncLang()`; `index.html` thêm nút `#lg`.
+- Tiến độ tiếng Hàn lưu riêng: `kk_star` (★), `kk_fc` (lịch Flashcard), `kk_t` (điểm cao nhất mỗi dạng kiểm tra).
+- Giọng đọc tiếng Hàn dùng giọng của trình duyệt (Edge có giọng "Natural" tự nhiên nhất). Chưa có mp3/VOICEVOX cho tiếng Hàn.
+
+### Thêm nội dung tiếng Hàn
+- Từ vựng: thêm dòng `chữ Hàn|romaji|nghĩa|câu ví dụ|nghĩa câu ví dụ` vào một chủ đề trong `W` (`src/ko/data.js`), hoặc thêm cả chủ đề mới.
+- Giao tiếp: thêm dòng `chủ đề|câu Hàn|romaji|nghĩa` vào `PHR` (cũng là danh sách câu của mục Shadowing).
+- Hán-Hàn: thêm `[từ Hàn, chữ Hán, âm Hán Việt, nghĩa]` vào `HJ`. Ngữ pháp: thêm vào `GR`. Câu hỏi trợ từ: thêm vào `FB`.
+- Flashcard, Ghi nhớ và Kiểm tra tự nhận dữ liệu mới, không cần sửa code.
