@@ -150,7 +150,11 @@ Trong Từ vựng và Giao tiếp, nghĩa tiếng Việt hiện sẵn. Chạm v�
 - Lần đầu vào web (hoặc khi bấm nút 🌐 ở thanh trên) sẽ hiện màn hình **"muốn học tiếng gì?"**. Lựa chọn lưu ở localStorage khóa `lang` (`ja` hoặc `ko`). Chọn tiếng Nhật thì mọi thứ hoạt động y như trước, tiến độ cũ (các khóa `sv`, `vv3`, `kp`, `fc`...) không bị đụng tới.
 - Phần tiếng Hàn nằm riêng trong `src/ko/`, dùng chung khung với tiếng Nhật (thanh trên, đèn lồng, độ sáng, nút Quay lại, con bướm):
   - `src/lang.js`: đọc/ghi ngôn ngữ đang chọn.
-  - `src/ko/data.js`: dữ liệu tiếng Hàn (chữ cái, từ vựng, Hán-Hàn, ngữ pháp, giao tiếp, phụ lục, câu hỏi trợ từ).
+  - `src/ko/lessons.js`: 10 bài của lộ trình Sơ cấp 1 (từ vựng, ngữ pháp, hội thoại của từng bài).
+  - `src/ko/hanja.js` (từ Hán-Hàn, chữ Hán đơn), `readings.js` (đoạn văn Shadowing), `hangul.js` (công cụ chữ Hangul, bài phát âm, gợi nhớ), `conj.js` (chia động từ, đọc số), `gloss.js` (phân tích câu 🔍).
+  - `src/ko/quiz.js`, `typing.js`, `puzzle.js`, `qbank.js`: bộ máy trắc nghiệm, luyện gõ, ghép câu và kho câu hỏi dùng chung.
+  - `src/ko/sec_intro.js`, `sec_shadow.js`, `sec_app.js`, `sec_test.js`: các mục Làm quen, Shadowing, Phụ lục, Kiểm tra.
+  - `src/ko/data.js`: chữ cái Hangul, Hán-Hàn, giao tiếp, phụ lục, câu hỏi trợ từ; đồng thời suy ra `W`, `GR`, `DL` từ `lessons.js`.
   - `src/ko/ko.js`: 10 mục (Làm quen, Từ vựng, Flashcard, Từ Hán-Hàn, Ghi nhớ, Ngữ pháp, Shadowing, Giao tiếp, Phụ lục, Kiểm tra).
   - `src/lang.css`: kiểu cho màn hình chọn ngôn ngữ và các thành phần tiếng Hàn.
 - Phần sửa trong `src/main.js`: `home()` giờ kiểm tra ngôn ngữ (trang chủ tiếng Nhật cũ đổi tên thành `homeJa()`), thêm `langPick()` và `syncLang()`; `index.html` thêm nút `#lg`.
@@ -162,3 +166,25 @@ Trong Từ vựng và Giao tiếp, nghĩa tiếng Việt hiện sẵn. Chạm v�
 - Giao tiếp: thêm dòng `chủ đề|câu Hàn|romaji|nghĩa` vào `PHR` (cũng là danh sách câu của mục Shadowing).
 - Hán-Hàn: thêm `[từ Hàn, chữ Hán, âm Hán Việt, nghĩa]` vào `HJ`. Ngữ pháp: thêm vào `GR`. Câu hỏi trợ từ: thêm vào `FB`.
 - Flashcard, Ghi nhớ và Kiểm tra tự nhận dữ liệu mới, không cần sửa code.
+
+
+### Lộ trình tiếng Hàn (bám khung Sơ cấp 1)
+- Giáo trình chuẩn nhất để tự học là **Sejong Korean (세종한국어)** của Viện Quốc ngữ Hàn Quốc và Quỹ Sejong Institute (8 cấp 1A–4B, tương ứng TOPIK 1–4). Vì sao không chép sách: nội dung sách có bản quyền nên mình **tự soạn** nội dung gốc, chỉ bám trình tự và mức độ của cấp Sơ cấp 1 (Hangul, rồi tự giới thiệu, địa điểm, đồ vật, số, sinh hoạt, món ăn, ngày tháng, giờ giấc, mua sắm, vị trí). Mục lục từng bài của sách chưa được đối chiếu, nên danh sách bài có thể khác sách.
+- Mỗi bài trong `src/ko/lessons.js` gồm: `n` (số bài), `t` (tên), `k` (tên tiếng Hàn), `goal` (mục tiêu), `w` (từ vựng, dòng `chữ Hàn|romaji|nghĩa|ví dụ|nghĩa ví dụ`), `gr` (mẫu ngữ pháp), `d` (hội thoại, dòng `vai|câu Hàn|romaji|nghĩa`).
+- Từ vựng và Ngữ pháp lọc theo bài; Shadowing dùng hội thoại của 10 bài; Kiểm tra có mục **Theo bài** (10 câu từ vựng của bài) và **Theo dạng**.
+- Thêm bài 11 trở đi: thêm một đối tượng vào mảng `LESSONS`. Mọi mục (Từ vựng, Ngữ pháp, Shadowing, Flashcard, Kiểm tra) tự nhận bài mới. Lưu ý: số thứ tự từ trong Flashcard và ★ dựa theo thứ tự trong danh sách, nên chèn bài vào giữa sẽ làm lệch tiến độ đã lưu; hãy thêm vào cuối.
+
+
+### Tính năng tiếng Hàn so với tiếng Nhật
+- **Làm quen:** 4 chặng: Nhận mặt chữ (bảng cơ bản, âm căng, nguyên âm ghép, bảng ghép âm tiết 14x10), Nhớ bằng hình ảnh (26 thẻ có emoji và câu liên tưởng), Luyện gõ phản xạ (4 phạm vi, đo giờ và lỗi), Phát âm cơ bản (5 bài: patchim, liên âm, âm căng/bật hơi, nguyên âm ghép, biến âm mũi, có luyện nghe).
+- **Từ vựng:** theo bài, 🔍 phân tích câu (tách từ, trợ từ, dạng chia, chữ Hán, ví dụ khác), ✍ luyện gõ (gõ Hangul hoặc phiên âm), 🃏 mở thẳng Flashcard của bài.
+- **Flashcard:** lặp lại ngắt quãng, lọc theo nguồn và theo bài, 👁 luôn hiện nghĩa, 🔀 xáo trộn, phím tắt.
+- **Từ Hán-Hàn:** 60 từ theo 5 nhóm, 106 chữ Hán đơn suy ra tự động (âm Hàn + âm Hán Việt), 🧠 luyện nhớ 4 dạng cho từ và 3 dạng cho chữ.
+- **Ghi nhớ:** ★ / chưa thuộc / thuộc rồi, tìm kiếm, học nhanh, ✍ luyện gõ và 📝 trắc nghiệm trên danh sách.
+- **Ngữ pháp:** 20 mẫu theo bài, 🔍 phân tích từng ví dụ, 🧩 ghép câu, 🧠 luyện nhớ 3 dạng.
+- **Shadowing:** hội thoại hai người (chọn vai A/B, app đọc vai còn lại và chờ bạn nói), đoạn văn một người, ▶▶ đọc liền, 🎤 ghi âm và nghe lại, bảng từng từ, xem cả đoạn, tốc độ 0.5x/0.75x/1x.
+- **Giao tiếp:** 71 câu theo 10 chủ đề, tìm kiếm, 🔍 phân tích.
+- **Phụ lục:** chia 68 động từ/tính từ ra 14 dạng (có bất quy tắc ㅂ ㄷ ㅅ 르 ㄹ ㅡ), tự nhập từ để chia; công cụ đọc số (Hán-Hàn đến nghìn tỷ, thuần Hàn 1-99) với 16 đơn vị đếm; đọc giờ, ngày tháng (có 유월, 시월).
+- **Kiểm tra:** 10 bài kiểm tra theo bài (từ vựng, ngữ pháp, chữ Hán), tổng hợp 40 câu, 6 dạng nhanh; sai câu nào có giải thích vì sao sai, gợi ý bài cần xem lại, ôn lại câu sai và thêm vào Ghi nhớ.
+- **Chưa có so với bản tiếng Nhật:** mục Vấn đáp; minh họa SVG theo cảnh (bản Hàn dùng cụm emoji); kho nội dung lớn (bản Nhật có 50 bài, hàng nghìn từ, 603 chữ Kanji, 200 câu giao tiếp, 183 động từ; bản Hàn hiện có 10 bài, 111 từ, 106 chữ Hán đơn, 71 câu giao tiếp, 68 động từ).
+- Khóa lưu thêm: `kk_kp` (thẻ hình ảnh), `kk_kp3` (kỷ lục gõ phản xạ). Điểm kiểm tra lưu trong `kk_t` theo khóa `b1..b10`, `all`, `q*`, `pr*`, `gr*`, `hj*`.

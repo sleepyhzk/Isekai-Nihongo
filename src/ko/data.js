@@ -1,3 +1,5 @@
+import { LESSONS } from './lessons.js';
+export { LESSONS };
 // Dữ liệu tiếng Hàn. Cùng kiểu với vocab.js / data.js của phần tiếng Nhật: mỗi dòng ngăn cách bằng "|".
 // Thêm từ/câu mới chỉ cần thêm một dòng đúng định dạng.
 
@@ -9,53 +11,7 @@ export const VOW = [["ㅏ","a","아"],["ㅓ","eo (ơ)","어"],["ㅗ","o (ô)","�
 export const CL = [0,2,3,5,6,7,9,11,12,14,15,16,17,18];
 export const VL = [0,4,8,13,18,20,1,5,2,6,12,17];
 
-// Từ vựng theo chủ đề: [tên chủ đề, các dòng "chữ Hàn|romaji|nghĩa|câu ví dụ|nghĩa câu ví dụ"]
-export const W = [
-["Chào hỏi",`안녕하세요|annyeonghaseyo|Xin chào|안녕하세요, 만나서 반가워요.|Xin chào, rất vui được gặp bạn.
-감사합니다|gamsahamnida|Cảm ơn|도와주셔서 감사합니다.|Cảm ơn vì đã giúp tôi.
-미안해요|mianhaeyo|Xin lỗi|늦어서 미안해요.|Xin lỗi vì đến muộn.
-네|ne|Vâng / Dạ|네, 맞아요.|Vâng, đúng rồi.
-아니요|aniyo|Không|아니요, 괜찮아요.|Không, tôi ổn.
-안녕히 가세요|annyeonghi gaseyo|Tạm biệt (nói với người đi)||`],
-["Gia đình & bạn bè",`엄마|eomma|Mẹ|엄마가 요리해요.|Mẹ nấu ăn.
-아빠|appa|Bố|아빠는 회사에 가요.|Bố đi làm.
-언니|eonni|Chị (em gái gọi)||
-오빠|oppa|Anh (em gái gọi)||
-친구|chingu|Bạn bè|친구를 만나요.|Gặp bạn.
-나|na|Tôi (thân mật)||`],
-["Đồ ăn thức uống",`물|mul|Nước|물을 마셔요.|Uống nước.
-밥|bap|Cơm|밥을 먹어요.|Ăn cơm.
-김치|gimchi|Kim chi||
-커피|keopi|Cà phê|커피를 좋아해요.|Tôi thích cà phê.
-맛있어요|masisseoyo|Ngon||
-과일|gwail|Trái cây||`],
-["Trường học",`학교|hakgyo|Trường học|학교에 가요.|Đi đến trường.
-선생님|seonsaengnim|Giáo viên||
-학생|haksaeng|Học sinh|저는 학생이에요.|Tôi là học sinh.
-책|chaek|Sách|책을 읽어요.|Đọc sách.
-공부|gongbu|Việc học|한국어를 공부해요.|Học tiếng Hàn.
-이름|ireum|Tên|이름이 뭐예요?|Tên bạn là gì?`],
-["Đời sống",`한국|hanguk|Hàn Quốc||
-집|jip|Nhà|집에 있어요.|Ở nhà.
-고양이|goyangi|Mèo|고양이가 있어요.|Có con mèo.
-강아지|gangaji|Cún con||
-사랑|sarang|Tình yêu||
-좋아요|joayo|Thích / Tốt||`]
-];
-
-// Từ Hán-Hàn: [từ Hàn, chữ Hán, âm Hán Việt, nghĩa]
-export const HJ = [["학교","學校","học hiệu","trường học"],["학생","學生","học sinh","học sinh"],["선생","先生","tiên sinh","thầy cô"],["대학","大學","đại học","đại học"],["전화","電話","điện thoại","điện thoại"],["시간","時間","thời gian","thời gian"],["한국","韓國","Hàn quốc","Hàn Quốc"],["운동","運動","vận động","tập thể thao"],["음식","飲食","ẩm thực","đồ ăn"],["가족","家族","gia tộc","gia đình"],["도서관","圖書館","đồ thư quán","thư viện"],["공부","工夫","công phu","việc học"]];
-
-// Ngữ pháp: [mẫu câu, nghĩa ngắn, giải thích, [[câu Hàn, nghĩa], ...]]
-export const GR = [
-["N + 이에요 / 예요","Là (lịch sự)","Danh từ có patchim (phụ âm cuối) thì dùng 이에요; không có patchim thì dùng 예요.",[["학생이에요.","Tôi là học sinh."],["친구예요.","Là bạn."]]],
-["N + 은 / 는","Trợ từ chủ đề","Có patchim → 은, không có → 는. Giống \"còn về…, thì…\" trong tiếng Việt.",[["저는 학생이에요.","Tôi là học sinh."],["물은 시원해요.","Nước thì mát."]]],
-["N + 이 / 가","Trợ từ chủ ngữ","Có patchim → 이, không có → 가. Nhấn vào người hoặc vật làm hành động.",[["고양이가 있어요.","Có con mèo."],["친구가 와요.","Bạn đến."]]],
-["N + 을 / 를","Trợ từ tân ngữ","Có patchim → 을, không có → 를. Đứng sau thứ bị tác động.",[["물을 마셔요.","Uống nước."],["커피를 마셔요.","Uống cà phê."]]],
-["N + 에 가요 / 에 있어요","Đến / ở (nơi chốn)","Trợ từ 에 chỉ nơi đến hoặc nơi tồn tại.",[["학교에 가요.","Đi đến trường."],["집에 있어요.","Ở nhà."]]],
-["있어요 / 없어요","Có / Không có","Dùng cho vật, người, và cả khái niệm như thời gian, tiền.",[["시간이 있어요.","Tôi có thời gian."],["돈이 없어요.","Tôi không có tiền."]]],
-["V + 아요 / 어요","Đuôi động từ lịch sự","Gốc động từ + 아요/어요. Dùng hàng ngày với người lớn tuổi, người mới quen.",[["가요.","Đi."],["먹어요.","Ăn."],["공부해요.","Học bài."]]]
-];
+export { HJ, HCH } from './hanja.js';
 
 // Giao tiếp: "chủ đề|câu Hàn|romaji|nghĩa"
 export const PHR = `Chào hỏi|안녕하세요|annyeonghaseyo|Xin chào
@@ -80,7 +36,55 @@ Hỏi đường|지하철역이 어디예요?|jihacheollyeogi eodiyeyo?|Ga tàu 
 Ăn uống|물 좀 주세요|mul jom juseyo|Cho tôi xin ít nước
 Cần giúp|다시 한번 말씀해 주세요|dasi hanbeon malsseumhae juseyo|Xin nói lại một lần nữa
 Cần giúp|천천히 말해 주세요|cheoncheonhi malhae juseyo|Xin nói chậm lại
-Cần giúp|모르겠어요|moreugesseoyo|Tôi không hiểu / không biết`;
+Cần giúp|모르겠어요|moreugesseoyo|Tôi không hiểu / không biết
+Chào hỏi|안녕?|annyeong?|Chào (thân mật)
+Chào hỏi|오랜만이에요|oraenmanieyo|Lâu rồi không gặp
+Chào hỏi|어서 오세요|eoseo oseyo|Mời vào
+Chào hỏi|다음에 또 만나요|daeume tto mannayo|Hẹn gặp lại lần sau
+Chào hỏi|좋은 하루 보내세요|joeun haru bonaeseyo|Chúc một ngày tốt lành
+Chào hỏi|잘 자요|jal jayo|Chúc ngủ ngon
+Giới thiệu|어느 나라 사람이에요?|eoneu nara saramieyo?|Bạn là người nước nào?
+Giới thiệu|몇 살이에요?|myeot sarieyo?|Bạn bao nhiêu tuổi?
+Giới thiệu|무슨 일을 해요?|museun ireul haeyo?|Bạn làm nghề gì?
+Giới thiệu|저는 회사원이에요|jeoneun hoesawonieyo|Tôi là nhân viên công ty
+Cảm ơn & xin lỗi|고맙습니다|gomapseumnida|Cảm ơn (trang trọng)
+Cảm ơn & xin lỗi|천만에요|cheonmaneyo|Không có chi
+Cảm ơn & xin lỗi|미안해요|mianhaeyo|Xin lỗi (thân mật)
+Cảm ơn & xin lỗi|실례합니다|sillyehamnida|Xin lỗi (khi làm phiền)
+Mua sắm|더 싼 거 있어요?|deo ssan geo isseoyo?|Có cái nào rẻ hơn không?
+Mua sắm|다른 색 있어요?|dareun saek isseoyo?|Có màu khác không?
+Mua sắm|입어 봐도 돼요?|ibeo bwado dwaeyo?|Tôi mặc thử được không?
+Mua sắm|영수증 주세요|yeongsujeung juseyo|Cho tôi hóa đơn
+Mua sắm|봉투 주세요|bongtu juseyo|Cho tôi túi
+Hỏi đường|여기가 어디예요?|yeogiga eodiyeyo?|Đây là đâu vậy?
+Hỏi đường|이 길로 쭉 가세요|i gillo jjuk gaseyo|Hãy đi thẳng đường này
+Hỏi đường|오른쪽으로 가세요|oreunjjogeuro gaseyo|Hãy rẽ phải
+Hỏi đường|왼쪽으로 가세요|oenjjogeuro gaseyo|Hãy rẽ trái
+Hỏi đường|택시 타고 싶어요|taeksi tago sipeoyo|Tôi muốn đi taxi
+Hỏi đường|여기에서 세워 주세요|yeogieseo sewo juseyo|Xin dừng ở đây
+Ăn uống|메뉴 주세요|menyu juseyo|Cho tôi thực đơn
+Ăn uống|이거 하나 주세요|igeo hana juseyo|Cho tôi một cái này
+Ăn uống|계산해 주세요|gyesanhae juseyo|Xin tính tiền
+Ăn uống|안 매운 걸로 주세요|an maeun geollo juseyo|Cho tôi món không cay
+Ăn uống|배가 고파요|baega gopayo|Tôi đói bụng
+Ăn uống|배불러요|baebulleoyo|Tôi no rồi
+Sức khỏe|아파요|apayo|Tôi đau, bị ốm
+Sức khỏe|머리가 아파요|meoriga apayo|Tôi đau đầu
+Sức khỏe|병원에 가고 싶어요|byeongwone gago sipeoyo|Tôi muốn đi bệnh viện
+Điện thoại & hẹn|여보세요|yeoboseyo|Alô
+Điện thoại & hẹn|잠깐만 기다려 주세요|jamkkanman gidaryeo juseyo|Xin chờ một chút
+Điện thoại & hẹn|내일 시간 있어요?|naeil sigan isseoyo?|Ngày mai bạn có thời gian không?
+Điện thoại & hẹn|몇 시에 만날까요?|myeot sie mannalkkayo?|Mấy giờ chúng ta gặp nhau?
+Học tập|알겠어요|algesseoyo|Tôi hiểu rồi
+Học tập|질문이 있어요|jilmuni isseoyo|Tôi có câu hỏi
+Học tập|이게 무슨 뜻이에요?|ige museun tteusieyo?|Cái này nghĩa là gì?
+Học tập|한국어로 뭐예요?|hangugeoro mwoyeyo?|Cái này tiếng Hàn là gì?
+Học tập|영어 할 수 있어요?|yeongeo hal su isseoyo?|Bạn nói được tiếng Anh không?
+Cảm xúc|정말 예뻐요|jeongmal yeppeoyo|Thật là đẹp
+Cảm xúc|재미있어요|jaemiisseoyo|Thú vị, vui
+Cảm xúc|좋아요|joayo|Tốt, được
+Cảm xúc|힘내요|himnaeyo|Cố lên nhé
+Cảm xúc|축하해요|chukahaeyo|Chúc mừng`;
 
 // Phụ lục. [chữ Hàn, romaji, ghi chú (có thể rỗng), đặc biệt?]
 export const NUM1 = [["하나","hana","1"],["둘","dul","2"],["셋","set","3"],["넷","net","4"],["다섯","daseot","5"],["여섯","yeoseot","6"],["일곱","ilgop","7"],["여덟","yeodeol","8"],["아홉","ahop","9"],["열","yeol","10"],["스물","seumul","20"],["서른","seoreun","30"]];
@@ -98,5 +102,14 @@ export const FB = [
 ["친구___ 있어요.",["가","이","를","은"],"가","친구 không có patchim, đóng vai chủ ngữ nên dùng 가."],
 ["학생___에요.",["이","예","가","를"],"이","학생 có patchim ㅇ nên dùng 이에요."],
 ["친구___요.",["예","이에","를","은"],"예","친구 không có patchim nên dùng 예요."],
-["학교___ 가요.",["에","를","이","은"],"에","에 chỉ nơi đến: 학교에 가요 (đi đến trường)."]
+["학교___ 가요.",["에","를","이","은"],"에","에 chỉ nơi đến: 학교에 가요 (đi đến trường)."],
+["도서관___ 공부해요.",["에서","에","을","가"],"에서","Hành động diễn ra ở đâu thì dùng 에서: 도서관에서 공부해요 (học ở thư viện)."],
+["토요일___ 친구를 만나요.",["에","에서","을","이"],"에","Từ chỉ thời gian đi với 에: 토요일에 (vào thứ bảy)."],
+["이것은 가방___ 아니에요.",["이","가","을","는"],"이","가방 có patchim ㅇ nên dùng 이 아니에요."]
 ];
+
+// ----- Suy ra từ LESSONS: từ vựng theo bài, ngữ pháp theo bài, hội thoại theo bài (cho Shadowing) -----
+// W: [tên bài, các dòng từ vựng]   GR: [mẫu câu, nghĩa ngắn, giải thích, ví dụ, số bài]   DL: [số bài, vai, câu Hàn, romaji, nghĩa, nhãn]
+export const W = LESSONS.map(l => ["Bài " + l.n + ": " + l.t, l.w]);
+export const GR = LESSONS.flatMap(l => l.gr.map(g => [...g, l.n]));
+export const DL = LESSONS.flatMap(l => l.d.split("\n").map(x => { const [sp, k, r, v] = x.split("|"); return [l.n, sp, k, r, v, "Bài " + l.n + ": " + l.t + " · " + sp]; }));

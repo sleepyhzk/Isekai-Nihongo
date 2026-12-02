@@ -42,3 +42,29 @@ body.lang-ko .pop-l{display:none}
 .kopt{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--ln);border-radius:18px;padding:16px;font-size:17px;font-weight:600;cursor:pointer;color:inherit;font-family:inherit;text-align:left}
 .kopt i{font-style:normal;font-size:12px;color:var(--mu);border:1px solid var(--ln);border-radius:8px;padding:1px 7px}
 .kopt.ok{background:#2fbf94;border-color:#2fbf94;color:#06281f}.kopt.no{background:#ff7a7a;border-color:#ff7a7a;color:#3a0000}
+/* ===== Bổ sung: phân tích câu, bảng chữ, Shadowing, ghép câu, ghi âm ===== */
+.kcard{flex-wrap:wrap}
+.kgp{flex-basis:100%;border-top:1px dashed var(--ln);padding-top:10px;margin-top:6px}
+.kgl .kr{margin-bottom:6px}
+.kwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ktb{width:100%;border-collapse:collapse;font-size:14px}
+.ktb td{padding:6px 8px;border-bottom:1px dashed var(--ln);vertical-align:top}
+.ktb td:first-child{white-space:nowrap}
+.kmini.on{color:#fbbf24}
+.khide small{visibility:hidden}
+.kbt{border-collapse:separate;border-spacing:6px;min-width:620px}
+.kbt th{font-size:20px;color:var(--mu);font-weight:600;padding:2px 6px}
+.kbt .kbox{min-width:0;width:100%;padding:8px 4px}
+.kbt .kbox b{font-size:20px}
+.ksel{width:auto;max-width:100%;min-width:120px;padding:10px 14px;border-radius:14px}
+.kscene{text-align:center;font-size:44px;letter-spacing:6px;margin:12px 0 4px}
+.kbadge{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:13px;font-size:13px;font-weight:800;margin-right:8px;vertical-align:middle;background:#818cf8;color:#10102a}
+.kbadge.B{background:#ff7eb6}
+.kli.on{border-color:#818cf8;background:color-mix(in srgb,#818cf8 14%,var(--card))}
+.kpara{text-align:left;line-height:2;font-size:18px}
+.kpara .cur{background:color-mix(in srgb,#818cf8 28%,transparent);border-radius:8px;padding:1px 6px}
+.pill.rec{background:#ff5d5d;color:#fff;border-color:#ff5d5d}
+.kgwrap{display:block;margin-top:10px}
+.kans{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:12px;border:2px dashed var(--ln);border-radius:18px;margin:12px 0}
+.kbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+audio{max-width:100%}
