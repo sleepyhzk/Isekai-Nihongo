@@ -67,3 +67,8 @@ export function scene(key, mode, li) {
   const people = mode === "d" ? person(118, "A") + person(362, "B") : person(240, "S");
   return `<svg class="sc" viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Minh họa"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="480" height="270" fill="url(#${gid})"/><rect y="206" width="480" height="64" fill="#000" opacity=".06"/>${LS ? LS.back : props[key] || ""}${people}${LS ? LS.front : FG[key] || ""}</svg>`;
 }
+
+// Tranh cho phần tiếng Hàn: dùng lại đúng bộ tranh của tiếng Nhật, chỉ đổi các chữ Nhật trên biển hiệu sang chữ Hàn.
+export function sceneKo(key, mode) {
+  return scene(key, mode, null).replace(/くだもの/g, "과일").replace(/駅/g, "역").replace(/あ い う/g, "ㄱ ㄴ ㄷ").replace(/¥ SALE/g, "₩ SALE");
+}

@@ -42,22 +42,24 @@ export function createKo(ctx) {
   const star = new Set(LS("kk_star", [])), fc = LS("kk_fc", {}), best = LS("kk_t", {});
   let curS = -1, kb = null, autoT = 0;
   const saveStar = () => { SV("kk_star", [...star]); setCount(star.size); };
-  const say = (t, rate = .85, cb, pitch) => { try { stopSay(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; if (kv) u.voice = kv; u.rate = rate; if (pitch) u.pitch = pitch; if (cb) { u.onend = cb; u.onerror = cb; } speechSynthesis.speak(u); } catch (e) { if (cb) cb(); } };
+  const koVoices = () => { try { return speechSynthesis.getVoices().filter(x => /^ko/i.test(x.lang)); } catch (e) { return []; } };
+  const say = (t, rate = .85, cb, pitch, vname) => { try { stopSay(); speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; const vv = vname && koVoices().find(x => x.name === vname); if (vv) u.voice = vv; else if (kv) u.voice = kv; u.rate = rate; if (pitch) u.pitch = pitch; if (cb) { u.onend = cb; u.onerror = cb; } speechSynthesis.speak(u); } catch (e) { if (cb) cb(); } };
   addEventListener("keydown", e => { if (getLang() !== "ko" || !kb || /INPUT|TEXTAREA|SELECT/.test((e.target || {}).tagName || "")) return; kb(e); });
 
+  const esc = x => String(x).replace(/"/g, "&quot;");
   const sBtn = id => `<button class="ib ${star.has(id) ? "on" : ""}" data-s="${id}" title="Đưa vào Ghi nhớ">★</button>`;
   const idOf = base => WBASE.get(base) || null;
   const bind = (root = document) => {
     root.querySelectorAll("[data-p]").forEach(b => b.onclick = () => say(b.dataset.p));
     root.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const k = b.dataset.s; star.has(k) ? star.delete(k) : star.add(k); b.classList.toggle("on"); saveStar(); });
-    root.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const p = b.closest(".kcard").querySelector(".kgp"), t = b.dataset.g; if (!p.hidden && p.dataset.t === t) { p.hidden = true; return; } p.dataset.t = t; p.innerHTML = glossHtml(t, b.dataset.gr || "", idOf); p.hidden = false; bind(p); });
+    root.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { const p = b.closest(".kcard,.card").querySelector(".kgp"), t = b.dataset.g; if (!p.hidden && p.dataset.t === t) { p.hidden = true; return; } p.dataset.t = t; p.innerHTML = glossHtml(t, b.dataset.gr || "", idOf); p.hidden = false; bind(p); });
   };
   const card = it => `<div class="kcard"><div class="kt"><div class="kk">${it.k}</div><div class="kr">${it.r}</div><div class="kv" onclick="this.classList.toggle('h')">${it.v}</div>${it.e ? `<div class="kex">${it.e}<br><small>${it.ev}</small></div>` : ""}</div><button class="ib" data-p="${it.s}" title="Nghe">🔊</button><button class="ib" data-g="${it.e || it.k}" data-gr="${it.e ? "" : it.r}" title="Phân tích">🔍</button>${sBtn(it.id)}<div class="kgp" hidden></div></div>`;
   const page = (i, html) => { leave(); stopSay(); try { speechSynthesis.cancel(); } catch (e) {} clearTimeout(autoT); kb = null; curS = i; setBack(home); $("#back").hidden = false; const m = KM[i]; $("#app").innerHTML = `<div style="color:${m[4]};font-size:12px">${m[2]}</div><h1>${m[1]}</h1>` + html; };
   const chips = (list, on, attr) => `<div class="kch">${list.map(([k, n]) => `<button class="chip ${k == on ? "on" : ""}" ${attr}="${k}">${n}</button>`).join("")}</div>`;
   const rec = (g, c, sel) => { document.querySelectorAll(sel).forEach(b => b.onclick = () => { document.querySelectorAll(sel).forEach(x => x.classList.toggle("on", x == b)); c(b); }); };
 
-  const K = { $, toast, say, page, chips, bind, sBtn, card, idOf, star, saveStar, fc, best, saveBest: () => SV("kk_t", best), SV, LS, shuf, setKb: f => { kb = f; }, setAuto: t => { autoT = t; }, clearAuto: () => clearTimeout(autoT), live: i => curS === i && getLang() === "ko", ITEMS, WL, PL, SL, PSL, HJL, GL, HC: HCH, FCL, sec: i => SEC[i](), flash: o => s2(o), runTyping: o => runTyping(K, o), runQuiz: o => runQuiz(K, o), runPuzzle: o => runPuzzle(K, o) };
+  const K = { $, toast, say, voices: koVoices, setBack, page, chips, bind, sBtn, card, idOf, star, saveStar, fc, best, saveBest: () => SV("kk_t", best), SV, LS, shuf, setKb: f => { kb = f; }, setAuto: t => { autoT = t; }, clearAuto: () => clearTimeout(autoT), live: i => curS === i && getLang() === "ko", ITEMS, WL, PL, SL, PSL, HJL, GL, HC: HCH, FCL, sec: i => SEC[i](), flash: o => s2(o), runTyping: o => runTyping(K, o), runQuiz: o => runQuiz(K, o), runPuzzle: o => runPuzzle(K, o) };
   K.bank = makeBank(K);
   const s0 = makeIntro(K), s6 = makeShadow(K), s8 = makeApp(K), tests = makeTest(K);
 
@@ -69,45 +71,71 @@ export function createKo(ctx) {
   }
 
   // ===== 02 Từ vựng (theo bài) =====
-  let vt = -1;
-  const typeWords = (list, title) => { const items = shuf(list).slice(0, 25); K.runTyping({ sec: 1, title, items, again: () => typeWords(list, title), back: s1, backLabel: "Từ vựng" }); };
-  function s1() {
-    const cats = [[-1, "Tất cả"], ...W.map((c, i) => [i, "Bài " + (i + 1)])];
-    page(1, `<p class="sub">Nghĩa luôn hiện sẵn; chạm vào nghĩa để ẩn đi khi muốn tự kiểm tra. 🔊 nghe, 🔍 phân tích câu, ★ ghi nhớ.</p>${chips(cats, vt, "data-ct")}<div id="kg"></div><div class="krow"><button class="pill alt" id="vfc">🃏 Flashcard</button><button class="pill alt" id="vty">✍ Luyện gõ</button></div><div id="kl"></div>`);
-    const cur = () => WL.filter(w => vt < 0 || w.lesson == vt + 1);
-    const draw = () => { $("#kg").innerHTML = vt < 0 ? "" : `<p class="sub"><b>Bài ${vt + 1}: ${LESSONS[vt].t} (${LESSONS[vt].k})</b><br>${LESSONS[vt].goal}</p>`; $("#kl").innerHTML = cur().map(card).join(""); bind($("#kl")); };
-    rec(0, b => { vt = +b.dataset.ct; draw(); }, "[data-ct]");
-    $("#vfc").onclick = () => s2({ src: "w", lesson: vt + 1 });
-    $("#vty").onclick = () => typeWords(cur(), vt < 0 ? "Luyện gõ: tất cả bài" : "Luyện gõ: bài " + (vt + 1));
-    draw();
+  // Giao diện giống Từ vựng tiếng Nhật: danh sách bài → trang bài (Luyện gõ, Flashcard, thẻ từ có 🔍 🔊 ★)
+  const typeWords = (list, title, i) => { const items = shuf(list).slice(0, 25); K.runTyping({ sec: 1, title, items, again: () => typeWords(list, title, i), back: () => s1(i), backLabel: i == null ? "Từ vựng" : "Bài " + (i + 1) }); };
+  function s1(i) {
+    if (i == null) {
+      page(1, "");
+      $("#app").innerHTML = `<div style="color:#4ade80;font-size:12px">어휘</div><h1>Từ vựng</h1><p class="sub">Học từ theo bài: nghe phát âm, chạm vào nghĩa để ẩn/hiện, ★ để ghi nhớ.</p>` + LESSONS.map((l, j) => `<div class="row" data-l="${j}"><span class="n">${String(j + 1).padStart(2, "0")}</span><div><h3>Bài ${l.n}: ${l.t}<small>${l.k}</small></h3><p>${WL.filter(w => w.lesson == l.n).length} từ mới</p></div></div>`).join("") + `<div style="border-top:1px solid var(--ln)"></div>`;
+      document.querySelectorAll("[data-l]").forEach(r => r.onclick = () => s1(+r.dataset.l));
+      return;
+    }
+    const lm = LESSONS[i], ws = WL.filter(w => w.lesson == lm.n);
+    page(1, ""); setBack(() => s1());
+    $("#app").innerHTML = `<h1>Bài ${lm.n}: ${lm.t}</h1><p class="sub">${ws.length} từ mới · ${lm.goal}</p><button class="pill" id="pr">✍ Luyện gõ</button> <button class="pill" id="fcb">🃏 Flashcard</button><div id="list"></div>`;
+    $("#pr").onclick = () => typeWords(ws, "Luyện gõ: bài " + lm.n, i);
+    $("#fcb").onclick = () => { s2({ src: "w", lesson: lm.n }); setBack(() => s1(i)); };
+    $("#list").innerHTML = ws.map(it => `<div class="card"><div class="t"><div class="jp">${it.k}</div><div class="sub" style="margin:2px 0">${it.r}</div><div class="vi" onclick="this.classList.toggle('h')">${it.v}</div></div><button class="ib" data-g="${it.e || it.k}" data-gr="${it.e ? "" : it.r}" title="Phân tích">🔍</button><button class="ib" data-p="${it.s}" title="Nghe">🔊</button>${sBtn(it.id)}<div class="kgp" hidden></div></div>`).join("");
+    bind($("#list"));
   }
 
-  // ===== 03 Flashcard (lặp lại ngắt quãng: 1, 3, 7, 14, 30, 60 ngày; sai thì quay lại sau 10 phút) =====
-  const FS = { src: "all", lesson: 0, q: [], i: 0, show: false, bad: [], peek: false }, DAYS_SRS = [1, 3, 7, 14, 30, 60];
-  const pool = src => src == "star" ? [...star].map(k => ITEMS[k]).filter(x => x && !["Ngữ pháp"].includes(x.t)) : src == "wrong" ? Object.keys(fc).filter(k => fc[k].w).map(k => ITEMS[k]).filter(Boolean) : src == "all" ? [...FCL.l, ...FCL.w, ...FCL.p, ...FCL.h] : src == "w" && FS.lesson ? FCL.w.filter(x => x.lesson == FS.lesson) : FCL[src];
-  const buildQ = (src, ids) => { const now = Date.now(), p = ids ? ids.map(k => ITEMS[k]) : pool(src), due = [], nw = [], later = []; p.forEach(it => { const s = fc[it.id]; (s ? (s.d <= now ? due : later) : nw).push(it); }); return [...shuf(due), ...shuf(nw), ...shuf(later)]; };
+  // ===== 03 Flashcard: giao diện và cách chấm giống Flashcard tiếng Nhật (lặp lại ngắt quãng 1, 3, 7, 14, 30, 60 ngày; sai thì quay lại sau 10 phút) =====
+  const FS = { src: "w", top: "-1", eye: 0, shuf: 0, ...LS("kk_fcs", {}) }, DAYS_SRS = [1, 3, 7, 14, 30, 60];
+  const fcSave = () => { SV("kk_fc", fc); SV("kk_fcs", { eye: FS.eye }); };
+  const fcCls = it => { const r = fc[it.id]; return !r ? 0 : (r.w ? 1 : 2); };
+  const fcMeta = it => it.t === "Chữ cái" ? (/^Phụ âm/.test(it.v) ? ["0", "Phụ âm"] : ["1", "Nguyên âm"]) : it.t === "Từ vựng" && it.lesson ? [String(it.lesson), "Bài " + it.lesson] : it.t === "Giao tiếp" ? [it.cat, it.cat] : it.t === "Hán-Hàn" ? [it.grp, it.grp] : [it.t, it.t];
+  const fcAll = () => [...FCL.l, ...FCL.w, ...FCL.p, ...FCL.h];
+  const fcBase = (src, top) => {
+    const own = id => ITEMS[id] && ITEMS[id].t !== "Ngữ pháp";
+    let p = src == "all" ? fcAll() : src == "star" ? [...star].filter(own).map(k => ITEMS[k]) : src == "no" ? Object.keys(fc).filter(k => own(k) && fc[k].w).map(k => ITEMS[k]) : src == "ok" ? Object.keys(fc).filter(k => own(k) && !fc[k].w).map(k => ITEMS[k]) : FCL[src] || [];
+    if (top != null && String(top) !== "-1") p = p.filter(it => fcMeta(it)[0] == top);
+    return p;
+  };
   function s2(o) {
-    if (o && o.src) { FS.src = o.src; FS.lesson = o.lesson || 0; FS.q = buildQ(o.src); FS.i = 0; FS.show = false; FS.bad = []; }
-    else if (!FS.q.length) { FS.q = buildQ(FS.src); FS.i = 0; FS.bad = []; }
-    const now = Date.now(), pl = pool(FS.src), nd = pl.filter(it => fc[it.id] && fc[it.id].d <= now).length, nn = pl.filter(it => !fc[it.id]).length;
-    const src = [["all", "Tất cả"], ["l", "Chữ cái"], ["w", "Từ vựng"], ["p", "Giao tiếp"], ["h", "Hán-Hàn"], ["star", "★ Đã đánh dấu"], ["wrong", "Chưa thuộc"]];
-    const it = FS.q[FS.i];
-    let body;
-    if (!it) body = `<div class="kdet">${FS.q.length ? `Hết lượt rồi 🎉<br>Bạn vừa ôn ${FS.q.length} thẻ, ${FS.bad.length} thẻ chưa thuộc.` : "Nguồn này đang trống. Hãy thử nguồn khác hoặc đánh dấu ★ vài mục."}<div class="krow">${FS.bad.length ? `<button class="pill alt" id="fre">🔁 Học lại thẻ chưa thuộc</button>` : ""}<button class="pill alt" id="fsh">🔀 Xáo trộn lại</button></div></div>`;
-    else body = `<div class="kfc" id="kfc"><div class="kfk">${it.k}</div><div class="kfr">${it.r}</div><div class="kfb ${FS.show || FS.peek ? "on" : ""}"><b>${it.v}</b>${it.e ? `<div class="kex">${it.e}<br><small>${it.ev}</small></div>` : ""}</div><small class="kmu">Thẻ ${FS.i + 1}/${FS.q.length} · ${it.t} · Space hoặc chạm để lật</small></div><div class="krow"><button class="pill alt" id="fno">← Chưa thuộc</button><button class="ib" data-p="${it.s}">🔊</button>${sBtn(it.id)}<button class="pill alt" id="fyes">Thuộc rồi →</button></div>`;
-    page(2, `<p class="sub">Đến hạn ôn: <b>${nd}</b> · Thẻ mới: <b>${nn}</b>. Thẻ được sắp xếp: đến hạn trước, rồi thẻ mới.</p>${chips(src, FS.src, "data-fs")}<div class="krow">${FS.src == "w" ? `<select class="kin ksel" id="fls"><option value="0">Tất cả bài</option>${LESSONS.map(l => `<option value="${l.n}" ${FS.lesson == l.n ? "selected" : ""}>Bài ${l.n}: ${l.t}</option>`).join("")}</select>` : ""}<button class="chip ${FS.peek ? "on" : ""}" id="fpk">👁 Luôn hiện nghĩa</button><button class="chip" id="fsf">🔀 Xáo trộn</button></div>${body}`);
-    document.querySelectorAll("[data-fs]").forEach(b => b.onclick = () => s2({ src: b.dataset.fs }));
-    const sel = $("#fls"); if (sel) sel.onchange = e => s2({ src: "w", lesson: +e.target.value });
-    $("#fpk").onclick = () => { FS.peek = !FS.peek; s2(); };
-    $("#fsf").onclick = () => s2({ src: FS.src, lesson: FS.lesson });
-    bind();
-    const flip = () => { FS.show = !FS.show; const e = document.querySelector(".kfb"); if (e) e.classList.toggle("on", FS.show || FS.peek); }, grade = ok => { if (!it) return; const s = fc[it.id], now = Date.now(); if (ok) { const n = s ? (s.w ? 0 : s.n + 1) : 0; fc[it.id] = { n, d: now + DAYS_SRS[Math.min(n, 5)] * 864e5 }; } else { fc[it.id] = { n: 0, d: now + 6e5, w: 1 }; FS.bad.push(it.id); } SV("kk_fc", fc); FS.i++; FS.show = false; s2(); };
-    const k = $("#kfc"); if (k) k.onclick = flip;
-    const y = $("#fyes"); if (y) y.onclick = () => grade(1);
-    const n = $("#fno"); if (n) n.onclick = () => grade(0);
-    const re = $("#fre"); if (re) re.onclick = () => { FS.q = buildQ(FS.src, FS.bad); FS.i = 0; FS.bad = []; s2(); };
-    const sh = $("#fsh"); if (sh) sh.onclick = () => s2({ src: FS.src, lesson: FS.lesson });
-    kb = e => { if (e.key == " ") { e.preventDefault(); flip(); } else if (e.key == "ArrowRight") grade(1); else if (e.key == "ArrowLeft") grade(0); else if (e.key == "ArrowDown" && it) { e.preventDefault(); const b = document.querySelector("[data-s]"); if (b) b.click(); } };
+    if (o) { if (o.src) FS.src = o.src == "wrong" ? "no" : o.src; if (o.src && o.top == null) FS.top = "-1"; if (o.lesson) FS.top = String(o.lesson); if (o.top != null) FS.top = String(o.top); if (o.shuf != null) FS.shuf = o.shuf; }
+    page(2, "");
+    const now = Date.now(), dueAll = fcAll().filter(it => fc[it.id] && fc[it.id].d <= now).length;
+    const SR = [["all", "Tất cả"], ["l", "Chữ cái"], ["w", "Từ vựng"], ["p", "Giao tiếp"], ["h", "Hán-Hàn"], ["star", "★ Đã đánh dấu"]]; if (FS.src == "no") SR.push(["no", "Chưa thuộc"]); if (FS.src == "ok") SR.push(["ok", "Thuộc rồi"]);
+    const isMix = ["all", "star", "no", "ok"].includes(FS.src), base = fcBase(FS.src, FS.top), inSrc = fcBase(FS.src, "-1");
+    const tops = [...new Map(inSrc.map(it => fcMeta(it)).map(m => [m[0], m[1]])).entries()], cnt = t => inSrc.filter(it => fcMeta(it)[0] == t).length;
+    const rk = it => { const r = fc[it.id]; return r ? (r.d <= now ? 0 : 2) : 1; };
+    let pool = FS.shuf ? shuf(base) : [...base]; pool.sort((x, y) => rk(x) - rk(y) || (rk(x) == 0 ? fc[x.id].d - fc[y.id].d : 0));
+    $("#app").innerHTML = `<div class="fchips">${SR.map(([k, n]) => `<button class="${k == FS.src ? "go" : "pill alt"}" data-fs="${k}">${n} <small>${fcBase(k, "-1").length}</small></button>`).join("")}<select class="pill" id="ftp"${isMix ? " hidden" : ""}><option value="-1">Tất cả chủ đề</option>${isMix ? "" : tops.map(([t, n]) => `<option value="${esc(t)}">${n} (${cnt(t)})</option>`).join("")}</select><button class="${FS.shuf ? "go" : "pill alt"}" id="fsh" title="Xáo trộn">🔀</button><button class="pill alt" id="frv" title="Xem thẻ chưa thuộc và thuộc rồi trong Ghi nhớ">📋 Ghi nhớ</button><span class="fdue" title="Thẻ đến hạn được xếp lên đầu">${dueAll ? `${dueAll} đến hạn` : "Chưa có thẻ đến hạn"}</span></div><div id="fcc"></div><p class="m" style="text-align:center;margin-top:10px;font-size:12px">Phím tắt: Space xem/ẩn nghĩa, ← chưa thuộc, → thuộc rồi, ↓ đánh dấu, E nghe câu ví dụ</p>`;
+    $("#ftp").value = String(FS.top); if ($("#ftp").value !== String(FS.top)) { FS.top = "-1"; $("#ftp").value = "-1"; }
+    const nf = el => { if (el) el.onmousedown = e => e.preventDefault(); };
+    document.querySelectorAll("[data-fs]").forEach(b => { nf(b); b.onclick = () => s2({ src: b.dataset.fs, top: "-1" }); });
+    nf($("#frv")); $("#frv").onclick = () => memo(1); nf($("#fsh")); $("#fsh").onclick = () => s2({ shuf: FS.shuf ? 0 : 1 }); $("#ftp").onchange = () => { const v = $("#ftp").value; $("#ftp").blur(); s2({ top: v }); };
+    let i = 0, sh = !!FS.eye; const okc = [], no = [];
+    const end = () => { kb = null; $("#fcc").innerHTML = `<div class="fcard" style="align-items:center;justify-content:center;text-align:center"><h2 style="margin:0 0 10px">Hết thẻ!</h2><div class="chips2"><span class="c1"><b>${okc.length}</b> thuộc rồi</span><span class="c2"><b>${no.length}</b> chưa thuộc</span></div><div class="acts2" style="margin-top:22px">${no.length ? `<button class="go" id="fre">Ôn ${no.length} thẻ chưa thuộc</button>` : ""}<button class="pill alt" id="fag">Học lại bộ này</button></div></div>`;
+      if (no.length) $("#fre").onclick = () => { pool = no.slice(); no.length = 0; okc.length = 0; i = 0; sh = !!FS.eye; draw(); }; $("#fag").onclick = () => s2(); };
+    const grade = g => { const it = pool[i], r = fc[it.id], t = Date.now(); if (g) { const n = r ? (r.w ? 0 : r.n + 1) : 0; fc[it.id] = { n, d: t + DAYS_SRS[Math.min(n, 5)] * 864e5 }; } else fc[it.id] = { n: 0, d: t + 6e5, w: 1 }; fcSave(); (g ? okc : no).push(it); i++; sh = !!FS.eye; draw(); };
+    const tgStar = it => { star.has(it.id) ? star.delete(it.id) : star.add(it.id); saveStar(); return star.has(it.id); };
+    const back = it => `<div class="fvi">${it.v}</div>${it.e ? `<div class="fex">${it.e} <button class="fib fxs" id="fxs" title="Nghe câu ví dụ (E)">🔊</button>${it.ev ? `<br><span class="m">${it.ev}</span>` : ""}</div>` : ""}`;
+    const draw = () => {
+      if (!$("#fcc")) { kb = null; return; }
+      if (!pool.length) { kb = null; $("#fcc").innerHTML = `<div class="fcard" style="align-items:center;justify-content:center;text-align:center"><p class="sub">Không có thẻ nào trong bộ lọc này.</p><button class="go" id="fall">Xem tất cả thẻ</button></div>`; $("#fall").onclick = () => s2({ src: "w", top: "-1" }); return; }
+      if (i >= pool.length) return end();
+      const it = pool[i], N = pool.length, sen = it.t === "Giao tiếp" || it.t === "Hội thoại" || it.t === "Đoạn văn";
+      $("#fcc").innerHTML = `<div class="pbar"><i style="width:${i / N * 100}%"></i></div><div class="fcard"><div class="fch"><span>${i + 1} / ${N} <span class="ftag">${fcMeta(it)[1]}</span></span><span class="fci"><button class="fib ${star.has(it.id) ? "on" : ""}" id="fst" title="Ghi nhớ (↓)">★</button><button class="fib ${FS.eye ? "on" : ""}" id="fey" title="Luôn hiện nghĩa">👁</button></span></div><div class="fcb"><div class="fjw${sen ? " sen" : ""}">${it.k}</div><div class="frd">${it.r}<button class="fib" id="fsy" title="Nghe">🔊</button></div><div class="fback" id="fbk"${sh ? "" : " hidden"}>${back(it)}</div><div class="m" id="fhint">Nhấn <kbd>Space</kbd> hoặc chạm vào thẻ để ${sh ? "ẩn" : "xem"} nghĩa</div></div></div><div class="fgr"><button class="fno" id="fn">← Chưa thuộc</button><button class="fyes" id="fy">Thuộc rồi →</button></div>`;
+      document.querySelectorAll("#fcc button").forEach(nf);
+      $("#fsy").onclick = () => say(it.s); if ($("#fxs")) $("#fxs").onclick = () => say(it.e);
+      $("#fst").onclick = () => $("#fst").classList.toggle("on", tgStar(it));
+      $("#fey").onclick = () => { FS.eye = FS.eye ? 0 : 1; fcSave(); sh = !!FS.eye || sh; draw(); };
+      const flip = () => { sh = !sh; if (sh) say(it.s); draw(); };
+      $("#fn").onclick = () => grade(0); $("#fy").onclick = () => grade(1); $("#fcc .fcard").onclick = e => { if (!e.target.closest("button")) flip(); };
+      kb = e => { if (e.key == " " || e.key == "Enter") { e.preventDefault(); flip(); } else if (e.key == "ArrowLeft") { e.preventDefault(); grade(0); } else if (e.key == "ArrowRight") { e.preventDefault(); grade(1); } else if (e.key == "ArrowDown") { e.preventDefault(); $("#fst").classList.toggle("on", tgStar(it)); } else if ((e.key == "e" || e.key == "E") && $("#fxs") && sh) { e.preventDefault(); $("#fxs").click(); } };
+    };
+    draw();
   }
 
   // ===== 04 Từ Hán-Hàn: từ, chữ Hán đơn, luyện nhớ =====
@@ -150,7 +178,7 @@ export function createKo(ctx) {
       $("#mact").innerHTML = c.length ? `${mt < 2 ? `<button class="pill alt" id="mfs">🃏 Học nhanh</button>` : ""}<button class="pill alt" id="mty">✍ Luyện gõ</button><button class="pill alt" id="mqz">📝 Trắc nghiệm</button>` : "";
       $("#ml").innerHTML = c.length ? c.map(k => itemRow(ITEMS[k], mt == 0)).join("") : `<p class="sub">Chưa có mục nào ở đây.</p>`;
       document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { star.delete(b.dataset.rm); saveStar(); memo(); });
-      const a = $("#mfs"); if (a) a.onclick = () => s2({ src: mt == 0 ? "star" : "wrong" });
+      const a = $("#mfs"); if (a) a.onclick = () => s2({ src: mt == 0 ? "star" : "no" });
       const y = $("#mty"); if (y) y.onclick = () => K.runTyping({ sec: 4, title: "Luyện gõ: Ghi nhớ", items: shuf(c.map(k => ITEMS[k])).slice(0, 25), again: () => memo(), back: () => memo(), backLabel: "Ghi nhớ" });
       const z = $("#mqz"); if (z) z.onclick = () => K.runQuiz({ sec: 4, title: "Trắc nghiệm: Ghi nhớ", qs: shuf(c).slice(0, 15).map(k => K.bank.any(ITEMS[k])), again: () => z.onclick(), back: () => memo(), backLabel: "Ghi nhớ" });
       bind($("#ml"));

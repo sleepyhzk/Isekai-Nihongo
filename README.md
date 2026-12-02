@@ -182,9 +182,17 @@ Trong Từ vựng và Giao tiếp, nghĩa tiếng Việt hiện sẵn. Chạm v�
 - **Từ Hán-Hàn:** 60 từ theo 5 nhóm, 106 chữ Hán đơn suy ra tự động (âm Hàn + âm Hán Việt), 🧠 luyện nhớ 4 dạng cho từ và 3 dạng cho chữ.
 - **Ghi nhớ:** ★ / chưa thuộc / thuộc rồi, tìm kiếm, học nhanh, ✍ luyện gõ và 📝 trắc nghiệm trên danh sách.
 - **Ngữ pháp:** 20 mẫu theo bài, 🔍 phân tích từng ví dụ, 🧩 ghép câu, 🧠 luyện nhớ 3 dạng.
-- **Shadowing:** hội thoại hai người (chọn vai A/B, app đọc vai còn lại và chờ bạn nói), đoạn văn một người, ▶▶ đọc liền, 🎤 ghi âm và nghe lại, bảng từng từ, xem cả đoạn, tốc độ 0.5x/0.75x/1x.
+- **Shadowing:** giao diện và chức năng giống hệt Shadowing tiếng Nhật (`src/ko/sec_shadow.js`): hai chế độ Hội thoại 2 người (chọn vai A/B, app đọc vai còn lại và chờ bạn nói, chọn giọng vai B) và Đoạn văn 1 người (xem Từng câu / Cả đoạn); tranh SVG có nhân vật mở miệng và bóng thoại (dùng chung bộ tranh với tiếng Nhật qua `sceneKo` trong `src/scene.js`, đã đổi chữ trên biển hiệu sang chữ Hàn); nút ▶ lớn tự nghe rồi chờ bạn nói theo, thanh tiến độ và thanh trượt chọn câu, ⏮ ⏭ 🔊 ⟳ Lặp câu, ▶▶ Đọc liền, tốc độ 0.5×/0.75×/1×, 🎤 ghi âm rồi nghe lại, bật/tắt Chữ Hàn / Phiên âm / Nghĩa / Từ, rê chuột (hoặc chạm) vào từng từ để xem phiên âm, bảng Phân tích từ có ★ đưa vào Ghi nhớ, đánh dấu ✓ bài đã nghe hết. Phím: Space, ←/→, R, L, C, ↓. Chưa có các chế độ Luyện đọc, Ôn tập, Vấn đáp như bản Nhật vì chưa có dữ liệu tiếng Hàn tương ứng.
 - **Giao tiếp:** 71 câu theo 10 chủ đề, tìm kiếm, 🔍 phân tích.
 - **Phụ lục:** chia 68 động từ/tính từ ra 14 dạng (có bất quy tắc ㅂ ㄷ ㅅ 르 ㄹ ㅡ), tự nhập từ để chia; công cụ đọc số (Hán-Hàn đến nghìn tỷ, thuần Hàn 1-99) với 16 đơn vị đếm; đọc giờ, ngày tháng (có 유월, 시월).
 - **Kiểm tra:** 10 bài kiểm tra theo bài (từ vựng, ngữ pháp, chữ Hán), tổng hợp 40 câu, 6 dạng nhanh; sai câu nào có giải thích vì sao sai, gợi ý bài cần xem lại, ôn lại câu sai và thêm vào Ghi nhớ.
 - **Chưa có so với bản tiếng Nhật:** mục Vấn đáp; minh họa SVG theo cảnh (bản Hàn dùng cụm emoji); kho nội dung lớn (bản Nhật có 50 bài, hàng nghìn từ, 603 chữ Kanji, 200 câu giao tiếp, 183 động từ; bản Hàn hiện có 10 bài, 111 từ, 106 chữ Hán đơn, 71 câu giao tiếp, 68 động từ).
 - Khóa lưu thêm: `kk_kp` (thẻ hình ảnh), `kk_kp3` (kỷ lục gõ phản xạ). Điểm kiểm tra lưu trong `kk_t` theo khóa `b1..b10`, `all`, `q*`, `pr*`, `gr*`, `hj*`.
+
+
+## Tiếng Trung (HSK 1–3)
+Khi mở web, bấm 🌐 để chọn Nhật / Hàn / Trung. Phần Trung có đủ 10 mục giống tiếng Nhật và tiếng Hàn:
+Làm quen (Pinyin), Từ vựng (theo HSK hoặc chủ đề), Flashcard, Hán tự (theo bài, bộ thủ, tra chữ, tập viết, luyện nhớ), Ghi nhớ, Ngữ pháp, Shadowing (hội thoại, đoạn văn, câu giao tiếp, vấn đáp), Giao tiếp, Phụ lục, Kiểm tra.
+- Mã nguồn: thư mục `src/zh/` (`zh.js` là khung chính, `zhdata.json` là dữ liệu). Phần này chỉ được tải khi người học chọn tiếng Trung.
+- Tiến độ lưu trong localStorage với tiền tố `zz_` (riêng biệt với tiếng Nhật `kk`/`sv`... và tiếng Hàn `kk_`).
+- Giọng đọc dùng giọng tiếng Trung của trình duyệt (Edge có giọng Natural tự nhiên nhất).

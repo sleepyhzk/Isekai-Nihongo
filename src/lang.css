@@ -1,7 +1,7 @@
 /* Chọn ngôn ngữ + giao diện phần tiếng Hàn. Dùng lại biến màu của app (--card, --ln, --tx, --mu, --bg). */
 #lgt{margin-left:2px}
 @media(max-width:620px){#lgt{display:none}}
-body.lang-ko .pop-l{display:none}
+body.lang-ko .pop-l,body.lang-zh .pop-l{display:none}
 .kcard{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--ln);border-radius:24px;padding:18px 22px;margin:10px 0}
 .kcard .kt{flex:1;min-width:0}
 .kk{font-size:30px;font-weight:700;line-height:1.25}
@@ -68,3 +68,15 @@ body.lang-ko .pop-l{display:none}
 .kans{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:12px;border:2px dashed var(--ln);border-radius:18px;margin:12px 0}
 .kbank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 audio{max-width:100%}
+
+/* Shadowing tiếng Hàn: dùng font Hàn thay cho font Nhật (Noto Serif JP) */
+body.lang-ko #shj,body.lang-ko .sl b,body.lang-ko .para .pj,body.lang-ko .wd-j{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+body.lang-ko .jp{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+.card .kgp{flex-basis:100%}
+body.lang-ko .fjw,body.lang-ko .frd{font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+
+/* Tiếng Trung: dùng font Hán giản thể thay cho font Nhật; thêm vài kiểu riêng của phần Trung */
+body.lang-zh #shj,body.lang-zh .sl b,body.lang-zh .para .pj,body.lang-zh .wd-j,body.lang-zh .jp,body.lang-zh .fjw,body.lang-zh .frd,body.lang-zh .kk,body.lang-zh .kbig,body.lang-zh .kc b,body.lang-zh .kbox b,body.lang-zh .kqq,body.lang-zh .kfk,body.lang-zh .psn,body.lang-zh .kex b{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif}
+body.lang-zh .kc small{font-size:11px}
+.khj{font-size:14px}
+#wcv{display:block;margin:0 auto}
